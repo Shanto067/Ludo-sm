@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LUDO STAR - Royal Online & Voice Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --plum-top: #581b56;
+            --plum-mid: #3e103e;
+            --plum-deep: #240725;
+            --dock-purple: #431446;
+            --card-burgundy: #652767;
+            --gold-bright: #FFF3B0;
+            --gold-main: #FFD54F;
+            --gold-dark: #B2780A;
+
+            --red-main: #E53935;
+            --red-dark: #8E0000;
+            --green-main: #2E7D32;
+            --green-dark: #005005;
+            --yellow-main: #FBC02D;
+            --yellow-dark: #C49000;
+            --blue-main: #1E88E5;
+            --blue-dark: #0D47A1;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 50% 28%, var(--plum-top) 0%, var(--plum-mid) 55%, var(--plum-deep) 100%);
+            min-height: 100vh;
+            margin: 0;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        .font-game {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Watermark Logo in Center of Home Screen */
+        .watermark-logo {
+            position: absolute;
+            top: 43%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0.08;
+            text-align: center;
+            z-index: 0;
+        }
+
+        /* Top Currency Pills */
+        .currency-pill {
+            background: rgba(20, 4, 22, 0.72);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+        }
+
+        .plus-badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #76FF03 0%, #2E7D32 100%);
+            border: 1.5px solid #fff;
+            color: #fff;
+            font-weight: 800;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            cursor: pointer;
+        }
+
+        /* Event Square Tiles */
+        .event-tile {
+            background: linear-gradient(180deg, rgba(120, 44, 122, 0.9), rgba(65, 19, 68, 0.95));
+            border: 2px solid rgba(255, 213, 79, 0.45);
+            border-radius: 14px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease;
+            cursor: pointer;
+        }
+        .event-tile:active { transform: scale(0.95); }
+
+        /* 2 Player Golden-Orange Card (Matches Reference Image) */
+        .card-2p {
+            background: linear-gradient(180deg, #FFC928 0%, #F59E0B 55%, #D97706 100%);
+            border: 2.5px solid #FFE082;
+            border-radius: 20px;
+            box-shadow: 0 7px 0 #92400E, 0 12px 24px rgba(0, 0, 0, 0.55);
+            transition: transform 0.14s ease, filter 0.15s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-2p:hover { filter: brightness(1.05); transform: translateY(-2px); }
+        .card-2p:active { transform: translateY(4px); box-shadow: 0 3px 0 #92400E; }
+
+        /* 4 Player Royal Purple Card (Matches Reference Image) */
+        .card-4p {
+            background: linear-gradient(180deg, #8E44AD 0%, #6C3483 55%, #4A235A 100%);
+            border: 2.5px solid #D2B4DE;
+            border-radius: 20px;
+            box-shadow: 0 7px 0 #2E103B, 0 12px 24px rgba(0, 0, 0, 0.55);
+            transition: transform 0.14s ease, filter 0.15s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-4p:hover { filter: brightness(1.06); transform: translateY(-2px); }
+        .card-4p:active { transform: translateY(4px); box-shadow: 0 3px 0 #2E103B; }
+
+        /* Secondary 3-Column Mode Cards */
+        .card-submode {
+            background: linear-gradient(180deg, #7B337D 0%, #561D59 100%);
+            border: 2px solid rgba(216, 180, 226, 0.45);
+            border-radius: 16px;
+            box-shadow: 0 5px 0 #310D33, 0 8px 16px rgba(0, 0, 0, 0.5);
+            transition: transform 0.12s ease;
+            cursor: pointer;
+        }
+        .card-submode:hover { filter: brightness(1.08); transform: translateY(-2px); }
+        .card-submode:active { transform: translateY(3px); box-shadow: 0 2px 0 #310D33; }
+
+        /* 3D Glossy Numbers "2" and "4" */
+        .num-3d-2 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 800;
+            font-size: 56px;
+            line-height: 0.9;
+            background: linear-gradient(180deg, #FF4081 0%, #D81B60 60%, #880E4F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 2.5px #FFF59D;
+            filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.5));
+        }
+        .num-3d-4 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 800;
+            font-size: 56px;
+            line-height: 0.9;
+            background: linear-gradient(180deg, #FF5252 0%, #D32F2F 60%, #8E0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 2.5px #FFD54F;
+            filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.5));
+        }
+
+        /* Bottom Curved 5-Tab Dock */
+        .bottom-dock {
+            background: linear-gradient(180deg, #541B58 0%, #370E3A 100%);
+            border-top: 2px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.6);
+        }
+        .home-tab-elevated {
+            background: linear-gradient(180deg, #8E3B94 0%, #5B1F60 100%);
+            border: 2px solid rgba(255, 213, 79, 0.55);
+            box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Glossy Action Buttons */
+        .btn-gold {
+            background: linear-gradient(180deg, #FFE066 0%, #F59E0B 55%, #B45309 100%);
+            border: 2px solid #FFF8DC;
+            box-shadow: 0 4px 0 #78350F, 0 6px 14px rgba(0,0,0,0.45);
+            color: #2E1000;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 #78350F; }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #9C27B0 0%, #6A1B9A 55%, #4A148C 100%);
+            border: 2px solid #E1BEE7;
+            box-shadow: 0 4px 0 #2A0845, 0 6px 14px rgba(0,0,0,0.45);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .btn-purple:active { transform: translateY(3px); box-shadow: 0 1px 0 #2A0845; }
+
+        .btn-green {
+            background: linear-gradient(180deg, #66BB6A 0%, #2E7D32 55%, #1B5E20 100%);
+            border: 2px solid #C8E6C9;
+            box-shadow: 0 4px 0 #0D3311, 0 6px 14px rgba(0,0,0,0.45);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .btn-green:active { transform: translateY(3px); box-shadow: 0 1px 0 #0D3311; }
+
+        /* ==================== GAME BOARD STYLES ==================== */
+        .board-frame {
+            position: relative;
+            width: min(94vw, 500px);
+            height: min(94vw, 500px);
+            padding: 9px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #FFD54F, #9E6B13, #FFE082, #704100);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78), inset 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .ludo-board {
+            width: 100%;
+            height: 100%;
+            background: #FCF9F2;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            grid-template-rows: repeat(15, 1fr);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cell {
+            border: 0.5px solid rgba(50, 20, 55, 0.22);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .yard {
+            position: absolute;
+            width: 40%;
+            height: 40%;
+            padding: 6.2%;
+            z-index: 2;
+            border: 1px solid rgba(0,0,0,0.28);
+        }
+        .yard-red    { top: 0; left: 0; background: radial-gradient(circle, #EF5350, var(--red-main), var(--red-dark)); }
+        .yard-green  { top: 0; right: 0; background: radial-gradient(circle, #4CAF50, var(--green-main), var(--green-dark)); }
+        .yard-yellow { bottom: 0; right: 0; background: radial-gradient(circle, #FDD835, var(--yellow-main), var(--yellow-dark)); }
+        .yard-blue   { bottom: 0; left: 0; background: radial-gradient(circle, #42A5F5, var(--blue-main), var(--blue-dark)); }
+
+        .yard-inner {
+            width: 100%;
+            height: 100%;
+            background: #FCF9F2;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 213, 79, 0.85);
+            box-shadow: inset 0 3px 7px rgba(0,0,0,0.35);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            place-items: center;
+            padding: 12%;
+            gap: 12%;
+        }
+
+        .yard-spot {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+        }
+        .spot-red    { background: rgba(229, 57, 53, 0.22); border: 2px solid var(--red-main); }
+        .spot-green  { background: rgba(46, 125, 50, 0.22); border: 2px solid var(--green-main); }
+        .spot-yellow { background: rgba(251, 192, 45, 0.28); border: 2px solid var(--yellow-dark); }
+        .spot-blue   { background: rgba(30, 136, 229, 0.22); border: 2px solid var(--blue-main); }
+
+        .center-home {
+            position: absolute;
+            top: 40%;
+            left: 40%;
+            width: 20%;
+            height: 20%;
+            z-index: 3;
+            background: conic-gradient(
+                from -45deg,
+                var(--green-main) 0deg 90deg,
+                var(--yellow-main) 90deg 180deg,
+                var(--blue-main) 180deg 270deg,
+                var(--red-main) 270deg 360deg
+            );
+            border: 2px solid #FFD54F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-badge {
+            width: 52%;
+            height: 52%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFFBE0, #FFD54F, #9E6B13);
+            border: 1.5px solid #3E103E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3E103E;
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        .bg-red-track    { background-color: var(--red-main) !important; }
+        .bg-green-track  { background-color: var(--green-main) !important; }
+        .bg-yellow-track { background-color: var(--yellow-main) !important; }
+        .bg-blue-track   { background-color: var(--blue-main) !important; }
+
+        /* 3D Glossy Pawns */
+        .pawn {
+            position: absolute;
+            width: 5.5%;
+            height: 5.5%;
+            border-radius: 50% 50% 50% 10%;
+            transform: translate(-50%, -62%) rotate(-45deg);
+            z-index: 20;
+            transition: left 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #FFFBE0;
+            box-shadow: -3px 4px 6px rgba(0,0,0,0.6), inset 2px -2px 4px rgba(0,0,0,0.35), inset -2px 2px 4px rgba(255,255,255,0.8);
+        }
+        .pawn::after {
+            content: '★';
+            transform: rotate(45deg);
+            font-size: 9px;
+            color: rgba(255,255,255,0.92);
+        }
+        .pawn-red    { background: radial-gradient(circle at 32% 32%, #FF7961, var(--red-main), var(--red-dark)); }
+        .pawn-green  { background: radial-gradient(circle at 32% 32%, #81C784, var(--green-main), var(--green-dark)); }
+        .pawn-yellow { background: radial-gradient(circle at 32% 32%, #FFF59D, var(--yellow-main), var(--yellow-dark)); }
+        .pawn-blue   { background: radial-gradient(circle at 32% 32%, #90CAF9, var(--blue-main), var(--blue-dark)); }
+
+        @keyframes pawnPulse {
+            0%, 100% { transform: translate(-50%, -68%) rotate(-45deg) scale(1.18); box-shadow: 0 0 0 2.5px #FFF, 0 0 14px 5px #FFD54F; }
+            50%      { transform: translate(-50%, -82%) rotate(-45deg) scale(1.34); box-shadow: 0 0 0 3.5px #FFF, 0 0 22px 8px #00E5FF; }
+        }
+        .pawn-movable {
+            z-index: 35 !important;
+            cursor: pointer !important;
+            animation: pawnPulse 0.8s infinite ease-in-out;
+        }
+
+        /* 3D Dice */
+        .dice-box {
+            width: 46px;
+            height: 46px;
+            perspective: 360px;
+            cursor: pointer;
+        }
+        .dice-cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.42s cubic-bezier(0.2, 0.85, 0.3, 1.15);
+        }
+        .dice-rolling { animation: diceSpin 0.38s linear infinite; }
+        @keyframes diceSpin {
+            0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.1); }
+            50%  { transform: rotateX(190deg) rotateY(210deg) rotateZ(95deg) scale(1.22); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg) scale(1.1); }
+        }
+        .dice-face {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(145deg, #ffffff, #e2e8f0);
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            padding: 5px;
+            place-items: center;
+        }
+        .pip { width: 8px; height: 8px; border-radius: 50%; background: #1e293b; }
+        .pip-red { background: #dc2626; width: 10px; height: 10px; }
+        .face-1 { transform: rotateY(0deg) translateZ(23px); }
+        .face-6 { transform: rotateY(180deg) translateZ(23px); }
+        .face-2 { transform: rotateY(90deg) translateZ(23px); }
+        .face-5 { transform: rotateY(-90deg) translateZ(23px); }
+        .face-3 { transform: rotateX(90deg) translateZ(23px); }
+        .face-4 { transform: rotateX(-90deg) translateZ(23px); }
+
+        @keyframes diceRing {
+            0%   { box-shadow: 0 0 0 0 rgba(255, 213, 79, 0.9); }
+            70%  { box-shadow: 0 0 0 10px rgba(255, 213, 79, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 213, 79, 0); }
+        }
+        .dice-prompt { animation: diceRing 1.2s infinite; border-radius: 10px; }
+
+        /* Corner Player HUD Cards */
+        .hud-card {
+            background: linear-gradient(145deg, rgba(88, 27, 86, 0.92), rgba(36, 7, 37, 0.96));
+            border: 2px solid rgba(255, 213, 79, 0.35);
+            transition: all 0.22s ease;
+            position: relative;
+        }
+        .hud-card.active-turn {
+            border: 2.5px solid #FFD54F;
+            box-shadow: 0 0 16px rgba(255, 213, 79, 0.75);
+            transform: scale(1.02);
+        }
+
+        /* Speaking Voice Ring Animation */
+        @keyframes speakingWave {
+            0%, 100% { box-shadow: 0 0 0 2px #00E676, 0 0 12px 3px rgba(0, 230, 118, 0.75); }
+            50%      { box-shadow: 0 0 0 4px #69F0AE, 0 0 18px 6px rgba(0, 230, 118, 0.95); }
+        }
+        .voice-speaking {
+            animation: speakingWave 0.65s infinite ease-in-out;
+        }
+
+        /* SMS / Speech Bubble on Board */
+        .sms-bubble {
+            position: absolute;
+            z-index: 65;
+            background: linear-gradient(180deg, #FFFBE0, #FFD54F);
+            color: #2E1000;
+            border: 2px solid #78350F;
+            border-radius: 14px;
+            padding: 4px 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            max-width: 170px;
+            word-wrap: break-word;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.65);
+            pointer-events: none;
+            animation: bubblePop 3.2s ease forwards;
+        }
+        @keyframes bubblePop {
+            0%   { opacity: 0; transform: translateY(8px) scale(0.7); }
+            12%  { opacity: 1; transform: translateY(0) scale(1.05); }
+            20%  { transform: translateY(0) scale(1); }
+            85%  { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-14px); }
+        }
+
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 95;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- ==================== LUDO STAR HOME SCREEN (MATCHING 35110.jpg) ==================== -->
+    <div id="home-screen" class="w-full max-w-[440px] min-h-screen flex flex-col justify-between relative overflow-hidden">
+
+        <!-- Subtle Centered Watermark Logo -->
+        <div class="watermark-logo">
+            <div class="text-4xl mb-0.5">👑</div>
+            <div class="font-game font-extrabold text-5xl tracking-wider leading-none">LUDO</div>
+            <div class="font-game font-extrabold text-4xl tracking-widest leading-none">ST★R</div>
+        </div>
+
+        <!-- TOP PROFILE & CURRENCY HEADER -->
+        <header class="w-full px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-1.5 z-10 bg-gradient-to-b from-black/35 to-transparent">
+            <!-- Avatar + Star Level Pill -->
+            <div class="flex flex-col items-center shrink-0 cursor-pointer" onclick="openModal('profile-modal')">
+                <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 shadow-lg">
+                    <div class="w-full h-full rounded-full bg-[#240725] flex items-center justify-center text-2xl overflow-hidden">
+                        😎
+                    </div>
+                </div>
+                <div class="-mt-2 flex items-center gap-1 bg-[#2b092d] border border-amber-400/70 rounded-full px-2 py-0.5 shadow">
+                    <span class="text-[10px] text-amber-300">⭐</span>
+                    <span class="font-game text-[10px] font-bold text-white">2 / 75</span>
+                </div>
+            </div>
+
+            <!-- Currency Pills (Power 0, Coins 3400, Gems 67) -->
+            <div class="flex items-center gap-1.5 flex-1 justify-center">
+                <!-- Power / Booster -->
+                <div class="currency-pill flex items-center gap-1 pl-1.5 pr-1 py-0.5" onclick="openTabModal('shop')">
+                    <span class="text-sm">🔋</span>
+                    <span id="ui-power" class="font-game text-xs sm:text-sm font-bold text-white px-0.5">0</span>
+                    <span class="plus-badge">+</span>
+                </div>
+                <!-- Gold Coins -->
+                <div class="currency-pill flex items-center gap-1 pl-1.5 pr-1 py-0.5" onclick="openTabModal('shop')">
+                    <span class="text-sm">🪙</span>
+                    <span id="ui-coins" class="font-game text-xs sm:text-sm font-bold text-amber-300 px-0.5">3400</span>
+                    <span class="plus-badge">+</span>
+                </div>
+                <!-- Green Gems -->
+                <div class="currency-pill flex items-center gap-1 pl-1.5 pr-1 py-0.5" onclick="openTabModal('shop')">
+                    <span class="text-sm">❇️</span>
+                    <span id="ui-gems" class="font-game text-xs sm:text-sm font-bold text-emerald-300 px-0.5">67</span>
+                    <span class="plus-badge">+</span>
+                </div>
+            </div>
+
+            <!-- Settings Gear -->
+            <button onclick="openModal('settings-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xl shadow shrink-0">
+                ⚙️
+            </button>
+        </header>
+
+        <!-- UPPER PROMO & EVENT SECTION -->
+        <section class="w-full px-3 pt-1 z-10 space-y-2.5">
+            <!-- Row 1: Left Free Video + 3 Square Event Tiles + Right Mystery Card -->
+            <div class="flex items-start justify-between gap-1.5">
+                <!-- Free Video Reward Badge (Badge 6) -->
+                <div onclick="claimFreeVideoReward()" class="relative event-tile w-14 h-16 flex flex-col items-center justify-center p-1 shrink-0">
+                    <span id="free-badge-count" class="absolute -top-1.5 -right-1.5 bg-red-600 border border-white text-white font-game text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">6</span>
+                    <span class="text-xl">🎬</span>
+                    <span class="mt-0.5 bg-green-600 text-white font-game text-[10px] px-1.5 rounded font-bold">Free</span>
+                </div>
+
+                <!-- 3 Center Event Tiles (Level 4, MEGA WIN Level 5, Card Pack 22d 5h) -->
+                <div class="grid grid-cols-3 gap-1.5 flex-1">
+                    <div onclick="showToast('🔒 Reach Level 4 to unlock Crown League!')" class="event-tile h-16 flex flex-col items-center justify-between p-1.5 text-center">
+                        <span class="text-xl">🛡️</span>
+                        <span class="text-[9px] text-amber-200 font-semibold leading-tight">🔒 Level 4</span>
+                    </div>
+                    <div onclick="showToast('🔒 Reach Level 5 to unlock MEGA WIN!')" class="event-tile h-16 flex flex-col items-center justify-between p-1.5 text-center bg-gradient-to-b from-amber-500/40 to-amber-900/60">
+                        <span class="font-game text-[10px] font-extrabold text-amber-300 leading-tight">MEGA<br>WIN</span>
+                        <span class="text-[9px] text-amber-100 font-semibold leading-tight">🔒 Level 5</span>
+                    </div>
+                    <div onclick="openTabModal('chest')" class="event-tile h-16 flex flex-col items-center justify-between p-1.5 text-center">
+                        <span class="text-xl">🃏</span>
+                        <span class="text-[9px] text-amber-200 font-semibold leading-tight">⏱️ 22d 5h</span>
+                    </div>
+                </div>
+
+                <!-- Right Mystery "?" Card -->
+                <div onclick="claimMysteryCard()" class="event-tile w-14 h-16 flex flex-col items-center justify-center p-1 shrink-0 bg-gradient-to-b from-amber-200 to-amber-500 text-[#3E103E]">
+                    <span class="font-game text-2xl font-extrabold">?</span>
+                </div>
+            </div>
+
+            <!-- Row 2: Left Dice/Event Stack + Horizontal Promo Banners + Right Volcanic Sale -->
+            <div class="flex items-stretch justify-between gap-1.5">
+                <!-- Left Mini Stack (Dice Booster + Pink Pawn 1d 5h) -->
+                <div class="flex flex-col gap-1.5 shrink-0">
+                    <div onclick="openTabModal('shop')" class="event-tile w-14 h-12 flex items-center justify-center text-xl">
+                        🎲
+                    </div>
+                    <div onclick="showToast('👑 Star Pass Event ends in 1d 5h!')" class="relative event-tile w-14 h-14 flex flex-col items-center justify-center p-1">
+                        <span class="absolute -top-1.5 -right-1.5 bg-red-600 border border-white text-white font-game text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
+                        <span class="text-lg">♟️</span>
+                        <span class="text-[9px] font-game text-pink-200">1d 5h</span>
+                    </div>
+                </div>
+
+                <!-- Center Swipeable Promo Cards (Royal Pass + 8X Value) -->
+                <div class="flex-1 grid grid-cols-2 gap-1.5">
+                    <!-- Royal Pass Card -->
+                    <div onclick="openTabModal('shop')" class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-900 border-2 border-amber-300/70 p-2 flex flex-col justify-between shadow-lg cursor-pointer">
+                        <div>
+                            <div class="font-game text-xs font-extrabold text-white leading-tight">ROAD</div>
+                            <div class="text-[10px] text-emerald-100">Reward</div>
+                        </div>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="bg-lime-500 text-[#143005] font-game text-[10px] font-bold px-2 py-0.5 rounded-lg shadow">Pass</span>
+                            <span class="text-xl">🏰</span>
+                        </div>
+                    </div>
+
+                    <!-- 8X Value Card -->
+                    <div onclick="openTabModal('shop')" class="relative rounded-2xl bg-gradient-to-br from-purple-700 to-indigo-950 border-2 border-amber-400 p-2 flex flex-col justify-between shadow-lg cursor-pointer">
+                        <span class="absolute -top-2 left-2 bg-red-600 text-white font-game text-[9px] font-bold px-1.5 py-0.5 rounded-full border border-amber-200">8X Value</span>
+                        <div class="mt-1.5 flex items-center justify-around">
+                            <div class="text-center">
+                                <span class="text-lg block">❇️</span>
+                                <span class="font-game text-[10px] text-emerald-300 font-bold">150</span>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-lg block">🪙</span>
+                                <span class="font-game text-[10px] text-amber-300 font-bold">50K</span>
+                            </div>
+                        </div>
+                        <div class="text-center bg-amber-400 text-[#2E1000] font-game text-[10px] font-bold rounded-md py-0.5 mt-1">
+                            Special Offer
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Far Right Volcanic Sale Badge -->
+                <div onclick="openTabModal('shop')" class="event-tile w-14 flex flex-col items-center justify-center p-1 shrink-0 bg-gradient-to-b from-orange-700 to-red-950 border-orange-400">
+                    <span class="text-2xl">🌋</span>
+                    <span class="mt-1 bg-red-600 text-white font-game text-[10px] px-1.5 rounded font-bold">Sale!</span>
+                </div>
+            </div>
+
+            <!-- Carousel Pagination Dots -->
+            <div class="flex items-center justify-center gap-1.5 pt-0.5">
+                <span class="w-2 h-2 rounded-full bg-pink-400"></span>
+                <span class="w-2 h-2 rounded-full bg-white/25"></span>
+            </div>
+        </section>
+
+        <!-- MAIN GAME MODE CARDS (CENTERPIECE) -->
+        <main class="w-full px-3.5 py-2 z-10 space-y-3">
+            <!-- 2-Column Large Cards: 2 Player & 4 Player -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- 2 PLAYER CARD -->
+                <div onclick="openPlayChooser(2)" class="card-2p h-40 sm:h-44 p-3 flex flex-col items-center justify-between">
+                    <div class="relative w-full flex-1 flex items-center justify-center">
+                        <!-- Blue & Red Crown Tokens + White Dice Artwork -->
+                        <span class="absolute left-1 top-3 w-9 h-9 rounded-full bg-blue-600 border-2 border-white flex items-center justify-center text-sm shadow-md">👑</span>
+                        <span class="num-3d-2 z-10">2</span>
+                        <span class="absolute right-1 top-3 w-9 h-9 rounded-full bg-red-600 border-2 border-white flex items-center justify-center text-sm shadow-md">👑</span>
+                        <span class="absolute bottom-0 bg-white text-slate-900 w-8 h-8 rounded-lg border-2 border-slate-300 flex items-center justify-center text-xs font-extrabold shadow-md rotate-12">♛</span>
+                    </div>
+                    <div class="font-game text-base sm:text-lg font-bold text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.75)]">
+                        2 Player
+                    </div>
+                </div>
+
+                <!-- 4 PLAYER CARD -->
+                <div onclick="openPlayChooser(4)" class="card-4p h-40 sm:h-44 p-3 flex flex-col items-center justify-between">
+                    <div class="relative w-full flex-1 flex items-center justify-center">
+                        <span class="absolute left-1 top-4 w-7 h-7 rounded-md bg-blue-500 border border-white flex items-center justify-center text-[10px] shadow -rotate-12">⚄</span>
+                        <span class="num-3d-4 z-10">4</span>
+                        <span class="absolute right-1 top-4 w-7 h-7 rounded-md bg-yellow-400 border border-white flex items-center justify-center text-[10px] text-black shadow rotate-12">⚂</span>
+                        <span class="absolute bottom-0 w-8 h-8 rounded-lg bg-green-500 border-2 border-white flex items-center justify-center text-xs shadow-md">⚃</span>
+                    </div>
+                    <div class="font-game text-base sm:text-lg font-bold text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.75)]">
+                        4 Player
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Column Secondary Mode Row: Private Table, Team Up Online, Team Up Friends -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <!-- Private Table (Firebase Room + Voice + SMS) -->
+                <div onclick="openOnlineRoomModal()" class="card-submode p-2.5 flex flex-col items-center justify-between text-center">
+                    <div class="relative h-14 flex items-center justify-center">
+                        <span class="absolute -top-1 bg-blue-500 text-white text-[10px] px-1.5 rounded-full border border-white shadow">🎙️</span>
+                        <span class="text-2xl">🟡🟢</span>
+                        <span class="absolute bottom-0 text-sm">❤️</span>
+                    </div>
+                    <div class="font-game text-[11px] sm:text-xs font-bold text-white leading-tight mt-1">
+                        Private Table
+                    </div>
+                </div>
+
+                <!-- Team Up Online -->
+                <div onclick="openOnlineRoomModal('team')" class="card-submode p-2.5 flex flex-col items-center justify-between text-center">
+                    <div class="relative h-14 flex items-center justify-center">
+                        <span class="absolute -top-1 text-sm">🌐</span>
+                        <span class="text-xl">🔴🟡</span>
+                        <span class="absolute bottom-0 bg-white text-red-600 font-game text-[9px] font-extrabold px-1.5 rounded border border-slate-300">VS</span>
+                    </div>
+                    <div class="font-game text-[11px] sm:text-xs font-bold text-white leading-tight mt-1">
+                        Team Up Online
+                    </div>
+                </div>
+
+                <!-- Team Up Friends -->
+                <div onclick="openOnlineRoomModal('friends')" class="card-submode p-2.5 flex flex-col items-center justify-between text-center">
+                    <div class="relative h-14 flex items-center justify-center">
+                        <span class="absolute -top-1 text-xs">💬📞</span>
+                        <span class="text-2xl">😎😎</span>
+                    </div>
+                    <div class="font-game text-[11px] sm:text-xs font-bold text-white leading-tight mt-1">
+                        Team Up Friends
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- BOTTOM 5-TAB NAVIGATION DOCK (MATCHING 35110.jpg) -->
+        <nav class="bottom-dock w-full px-2 pt-1.5 pb-2 grid grid-cols-5 items-end z-20">
+            <button onclick="openTabModal('shop')" class="flex flex-col items-center justify-center text-amber-100/85 hover:text-white">
+                <span class="text-xl">🛒</span>
+                <span class="font-game text-[11px] mt-0.5">Shop</span>
+            </button>
+
+            <button onclick="openTabModal('friends')" class="flex flex-col items-center justify-center text-amber-100/85 hover:text-white">
+                <span class="text-xl">👥</span>
+                <span class="font-game text-[11px] mt-0.5">Friends</span>
+            </button>
+
+            <!-- Elevated Center Home Tab -->
+            <div class="flex justify-center">
+                <div class="home-tab-elevated -mt-5 w-16 h-16 rounded-2xl flex flex-col items-center justify-center">
+                    <span class="text-2xl">🏠</span>
+                    <span class="font-game text-xs font-bold text-white">Home</span>
+                </div>
+            </div>
+
+            <button onclick="openTabModal('clubs')" class="relative flex flex-col items-center justify-center text-amber-100/85 hover:text-white">
+                <span class="absolute top-0 right-4 bg-red-600 border border-white text-white font-game text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">1</span>
+                <span class="text-xl">🎙️</span>
+                <span class="font-game text-[11px] mt-0.5">Clubs</span>
+            </button>
+
+            <button onclick="openTabModal('chest')" class="flex flex-col items-center justify-center text-amber-100/85 hover:text-white">
+                <span class="text-xl">🧰</span>
+                <span class="font-game text-[11px] mt-0.5">Chest</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==================== PLAY MODE CHOOSER MODAL (2P / 4P) ==================== -->
+    <div id="play-chooser-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[360px] bg-gradient-to-b from-[#581b56] to-[#240725] border-2 border-amber-400 rounded-3xl p-5 text-center shadow-2xl">
+            <div id="chooser-badge" class="text-4xl mb-1">🎲</div>
+            <h2 id="chooser-title" class="font-game text-2xl font-extrabold text-amber-300 mb-1">2 PLAYER MATCH</h2>
+            <p class="text-xs text-purple-200 mb-4">Choose Online Multiplayer (Voice + SMS) or Local Mode</p>
+
+            <div class="space-y-2.5 mb-4">
+                <button id="btn-start-online" class="w-full btn-gold py-3 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                    🌐 <span>Online Room (Voice & SMS)</span>
+                </button>
+                <button id="btn-start-ai" class="w-full btn-purple py-3 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                    🤖 <span>Vs Smart Bot (Instant)</span>
+                </button>
+                <button id="btn-start-local" class="w-full btn-green py-3 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                    👥 <span>Pass & Play (Offline)</span>
+                </button>
+            </div>
+
+            <button onclick="closeModal('play-chooser-modal')" class="text-xs font-game text-amber-300 underline">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE ONLINE ROOM + VOICE/SMS LOBBY MODAL ==================== -->
+    <div id="online-room-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[390px] bg-gradient-to-b from-[#581b56] to-[#240725] border-2 border-amber-400 rounded-3xl p-5 text-center shadow-2xl">
+            <div class="flex items-center justify-between mb-2">
+                <span id="fb-status-pill" class="text-[10px] font-game px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300">
+                    ● Cloud Sync Ready
+                </span>
+                <button onclick="closeModal('online-room-modal')" class="text-amber-300 font-bold text-lg">✕</button>
+            </div>
+
+            <div class="text-3xl mb-1">🎙️💬</div>
+            <h2 class="font-game text-2xl font-extrabold text-amber-300">PRIVATE ONLINE TABLE</h2>
+            <p class="text-xs text-purple-200 mb-4">Live Firebase Sync • WebRTC Voice Chat • Real-Time SMS</p>
+
+            <!-- Player Count Selector -->
+            <div class="grid grid-cols-2 gap-2 mb-4 bg-black/35 p-1.5 rounded-xl border border-white/10">
+                <button id="online-cnt-2" onclick="setOnlinePlayerCount(2)" class="py-1.5 rounded-lg font-game text-xs bg-amber-400 text-[#2E1000] font-bold">2 Players</button>
+                <button id="online-cnt-4" onclick="setOnlinePlayerCount(4)" class="py-1.5 rounded-lg font-game text-xs text-purple-200">4 Players</button>
+            </div>
+
+            <!-- Create Room -->
+            <button onclick="createFirebaseRoom()" class="w-full btn-gold py-3 rounded-2xl text-sm sm:text-base mb-3">
+                ✨ Create Online Room
+            </button>
+
+            <div class="text-[11px] text-purple-300 my-2">— OR JOIN FRIEND'S ROOM —</div>
+
+            <!-- Join Room by 6-Digit Code -->
+            <div class="flex gap-2">
+                <input id="join-room-input" type="text" maxlength="6" placeholder="Enter 6-Digit Code" class="flex-1 bg-black/50 border-2 border-amber-400/50 rounded-xl px-3 py-2.5 text-center font-game text-base uppercase tracking-widest text-amber-200 focus:outline-none focus:border-amber-300">
+                <button onclick="joinFirebaseRoom()" class="btn-green px-4 py-2.5 rounded-xl text-sm">
+                    Join
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== IN-GAME SCREEN (WITH VOICE & LIVE SMS CHAT) ==================== -->
+    <div id="game-screen" class="hidden w-full max-w-[520px] min-h-screen flex-col justify-between p-2 sm:p-3">
+
+        <!-- IN-GAME TOP BAR: Exit, Room Code Share, Live Voice Mic & SMS Chat Trigger -->
+        <header class="w-full flex items-center justify-between gap-1.5 bg-[#2a082c]/90 border border-amber-400/50 rounded-2xl px-2.5 py-1.5 shadow-lg">
+            <button onclick="openModal('exit-modal')" class="w-9 h-9 rounded-xl btn-purple flex items-center justify-center text-sm shrink-0" title="Leave Match">
+                🏠
+            </button>
+
+            <!-- Room Code Pill (Visible in Online Mode) -->
+            <div id="room-code-bar" class="hidden items-center gap-1.5 bg-black/50 border border-amber-400/40 rounded-full px-2.5 py-1">
+                <span class="text-[10px] text-emerald-300 font-bold">● LIVE</span>
+                <span id="active-room-code" class="font-game text-xs text-amber-300 tracking-wider">------</span>
+                <button onclick="copyRoomCode()" class="text-xs bg-amber-400 text-black font-bold px-1.5 rounded">Copy</button>
+            </div>
+
+            <!-- Voice & SMS Controls -->
+            <div class="flex items-center gap-1.5 ml-auto">
+                <!-- Live Voice Chat Mic Button + Visualizer -->
+                <button id="btn-voice-mic" onclick="toggleVoiceMic()" class="flex items-center gap-1.5 bg-black/60 border border-emerald-400/60 rounded-xl px-2.5 py-1.5 text-xs font-game text-emerald-200 shadow">
+                    <span id="mic-icon">🎙️</span>
+                    <span id="mic-label">Mic Off</span>
+                    <span id="mic-meter" class="flex items-end gap-0.5 h-3">
+                        <i class="w-0.5 h-1 bg-emerald-400 block"></i>
+                        <i class="w-0.5 h-2 bg-emerald-400 block"></i>
+                        <i class="w-0.5 h-1 bg-emerald-400 block"></i>
+                    </span>
+                </button>
+
+                <!-- Live SMS Chat Drawer Button -->
+                <button onclick="toggleSmsDrawer()" class="relative btn-gold px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1">
+                    💬 <span>SMS</span>
+                    <span id="sms-unread-badge" class="hidden absolute -top-1.5 -right-1.5 bg-red-600 border border-white text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">!</span>
+                </button>
+
+                <!-- Sound FX Mute -->
+                <button id="btn-sfx" onclick="toggleSfx()" class="w-8 h-8 rounded-xl btn-purple flex items-center justify-center text-xs">
+                    🔊
+                </button>
+            </div>
+        </header>
+
+        <!-- TOP PLAYER CARDS (RED & GREEN) -->
+        <div class="w-full grid grid-cols-2 gap-2 my-1">
+            <!-- RED HUD -->
+            <div id="hud-red" class="hud-card rounded-2xl p-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div id="avatar-red" class="w-10 h-10 rounded-full bg-red-600 border-2 border-amber-200 flex items-center justify-center text-lg shrink-0">🦁</div>
+                    <div class="min-w-0">
+                        <div id="name-red" class="font-game text-xs sm:text-sm text-white truncate">Red</div>
+                        <div id="sub-red" class="text-[10px] text-amber-300 truncate">0/4 Home</div>
+                    </div>
+                </div>
+                <div id="dice-slot-red" class="shrink-0"></div>
+            </div>
+
+            <!-- GREEN HUD -->
+            <div id="hud-green" class="hud-card rounded-2xl p-2 flex items-center justify-between gap-2">
+                <div id="dice-slot-green" class="shrink-0"></div>
+                <div class="flex items-center gap-2 min-w-0 text-right">
+                    <div class="min-w-0">
+                        <div id="name-green" class="font-game text-xs sm:text-sm text-white truncate">Green</div>
+                        <div id="sub-green" class="text-[10px] text-amber-300 truncate">0/4 Home</div>
+                    </div>
+                    <div id="avatar-green" class="w-10 h-10 rounded-full bg-green-600 border-2 border-amber-200 flex items-center justify-center text-lg shrink-0">🐯</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TURN BANNER -->
+        <div id="turn-banner" class="w-full bg-black/45 border border-amber-400/40 rounded-xl py-1 px-3 text-center font-game text-xs sm:text-sm text-amber-200">
+            Tap the glowing dice to roll!
+        </div>
+
+        <!-- 15x15 LUDO BOARD -->
+        <div class="my-1.5 flex justify-center">
+            <div class="board-frame">
+                <div id="ludo-board" class="ludo-board">
+                    <div class="yard yard-red"><div class="yard-inner"><div class="yard-spot spot-red"></div><div class="yard-spot spot-red"></div><div class="yard-spot spot-red"></div><div class="yard-spot spot-red"></div></div></div>
+                    <div class="yard yard-green"><div class="yard-inner"><div class="yard-spot spot-green"></div><div class="yard-spot spot-green"></div><div class="yard-spot spot-green"></div><div class="yard-spot spot-green"></div></div></div>
+                    <div class="yard yard-blue"><div class="yard-inner"><div class="yard-spot spot-blue"></div><div class="yard-spot spot-blue"></div><div class="yard-spot spot-blue"></div><div class="yard-spot spot-blue"></div></div></div>
+                    <div class="yard yard-yellow"><div class="yard-inner"><div class="yard-spot spot-yellow"></div><div class="yard-spot spot-yellow"></div><div class="yard-spot spot-yellow"></div><div class="yard-spot spot-yellow"></div></div></div>
+                    <div class="center-home"><div class="center-badge">★</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM PLAYER CARDS (BLUE & YELLOW) -->
+        <div class="w-full grid grid-cols-2 gap-2 my-1">
+            <!-- BLUE HUD -->
+            <div id="hud-blue" class="hud-card rounded-2xl p-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div id="avatar-blue" class="w-10 h-10 rounded-full bg-blue-600 border-2 border-amber-200 flex items-center justify-center text-lg shrink-0">🦅</div>
+                    <div class="min-w-0">
+                        <div id="name-blue" class="font-game text-xs sm:text-sm text-white truncate">Blue</div>
+                        <div id="sub-blue" class="text-[10px] text-amber-300 truncate">0/4 Home</div>
+                    </div>
+                </div>
+                <div id="dice-slot-blue" class="shrink-0"></div>
+            </div>
+
+            <!-- YELLOW HUD -->
+            <div id="hud-yellow" class="hud-card rounded-2xl p-2 flex items-center justify-between gap-2">
+                <div id="dice-slot-yellow" class="shrink-0"></div>
+                <div class="flex items-center gap-2 min-w-0 text-right">
+                    <div class="min-w-0">
+                        <div id="name-yellow" class="font-game text-xs sm:text-sm text-white truncate">Yellow</div>
+                        <div id="sub-yellow" class="text-[10px] text-amber-300 truncate">0/4 Home</div>
+                    </div>
+                    <div id="avatar-yellow" class="w-10 h-10 rounded-full bg-yellow-500 border-2 border-amber-200 flex items-center justify-center text-lg shrink-0">🐉</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIVE SMS & QUICK CHAT DRAWER ==================== -->
+    <div id="sms-drawer" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div class="w-full max-w-[420px] bg-gradient-to-b from-[#4e174c] to-[#240725] border-2 border-amber-400 rounded-3xl p-4 shadow-2xl flex flex-col max-h-[80vh]">
+            <div class="flex items-center justify-between pb-2 border-b border-white/15">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">💬</span>
+                    <span class="font-game text-base text-amber-300">LIVE MATCH SMS & VOICE</span>
+                </div>
+                <button onclick="toggleSmsDrawer()" class="text-amber-300 font-bold text-lg px-2">✕</button>
+            </div>
+
+            <!-- Quick Emoji & Preset Chips -->
+            <div class="flex gap-1.5 overflow-x-auto py-2 shrink-0">
+                <button onclick="sendLiveSms('😂')" class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-1 text-base shrink-0">😂</button>
+                <button onclick="sendLiveSms('🔥')" class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-1 text-base shrink-0">🔥</button>
+                <button onclick="sendLiveSms('👑')" class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-1 text-base shrink-0">👑</button>
+                <button onclick="sendLiveSms('Well Played!')" class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-1 text-xs font-game text-amber-200 shrink-0">Well Played!</button>
+                <button onclick="sendLiveSms('Hurry Up! ⏳')" class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-1 text-xs font-game text-amber-200 shrink-0">Hurry Up!</button>
+                <button onclick="sendLiveSms('Nice Shot! 🎯')" class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-1 text-xs font-game text-amber-200 shrink-0">Nice Shot!</button>
+            </div>
+
+            <!-- SMS Message Feed -->
+            <div id="sms-feed" class="flex-1 overflow-y-auto space-y-2 my-2 p-2 bg-black/35 rounded-2xl min-h-[160px] max-h-[240px]">
+                <div class="text-center text-[11px] text-purple-300/70">Send an SMS or turn on Mic to talk live!</div>
+            </div>
+
+            <!-- Custom SMS Input Form -->
+            <form onsubmit="handleSmsSubmit(event)" class="flex gap-2 pt-1">
+                <input id="sms-input" type="text" maxlength="80" placeholder="Type SMS message..." class="flex-1 bg-black/50 border border-amber-400/50 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-300">
+                <button type="submit" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DOCK TABS MODAL (SHOP / FRIENDS / CLUBS / CHEST) ==================== -->
+    <div id="tab-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[390px] bg-gradient-to-b from-[#581b56] to-[#240725] border-2 border-amber-400 rounded-3xl p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="tab-modal-title" class="font-game text-xl font-extrabold text-amber-300">ROYAL SHOP</h2>
+                <button onclick="closeModal('tab-modal')" class="text-amber-300 font-bold text-lg">✕</button>
+            </div>
+            <div id="tab-modal-body" class="space-y-2.5 text-sm"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SETTINGS MODAL ==================== -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[350px] bg-gradient-to-b from-[#581b56] to-[#240725] border-2 border-amber-400 rounded-3xl p-5 text-center shadow-2xl">
+            <h2 class="font-game text-2xl font-extrabold text-amber-300 mb-3">SETTINGS</h2>
+            <div class="space-y-3 text-left mb-5">
+                <div class="flex items-center justify-between bg-black/35 p-3 rounded-xl">
+                    <span class="font-game text-sm">Game Sound Effects</span>
+                    <button onclick="toggleSfx()" id="settings-sfx-btn" class="btn-gold px-3 py-1 rounded-lg text-xs">ON</button>
+                </div>
+                <div class="flex items-center justify-between bg-black/35 p-3 rounded-xl">
+                    <span class="font-game text-sm">Voice Chat Microphone</span>
+                    <button onclick="toggleVoiceMic()" id="settings-mic-btn" class="btn-purple px-3 py-1 rounded-lg text-xs">Test Mic</button>
+                </div>
+                <div class="bg-black/35 p-3 rounded-xl text-xs text-purple-200">
+                    <div class="font-game text-amber-300 mb-0.5">Player Cloud ID:</div>
+                    <div id="player-uid-display" class="font-mono text-[11px] break-all">Connecting...</div>
+                </div>
+            </div>
+            <button onclick="closeModal('settings-modal')" class="w-full btn-gold py-2.5 rounded-xl text-sm">Done</button>
+        </div>
+    </div>
+
+    <!-- ==================== VICTORY PODIUM MODAL ==================== -->
+    <div id="victory-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[390px] bg-gradient-to-b from-[#6a2168] to-[#240725] border-2 border-amber-400 rounded-3xl p-6 text-center shadow-2xl">
+            <div class="text-5xl mb-1">👑</div>
+            <h2 class="font-game text-3xl font-extrabold text-amber-300">LUDO STAR!</h2>
+            <p class="text-xs text-purple-200 mb-4">Match Rankings & Rewards</p>
+            <div id="podium-list" class="space-y-2 mb-5 text-left"></div>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="exitToHome()" class="btn-purple py-3 rounded-xl text-sm">Home</button>
+                <button onclick="rematchGame()" class="btn-gold py-3 rounded-xl text-sm">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EXIT CONFIRMATION MODAL ==================== -->
+    <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-[330px] bg-[#3e103e] border-2 border-amber-400 rounded-3xl p-5 text-center shadow-2xl">
+            <div class="text-4xl mb-2">🚪</div>
+            <h3 class="font-game text-xl text-amber-300 mb-1">Leave Match?</h3>
+            <p class="text-xs text-purple-200 mb-4">Return to the Ludo Star Home screen?</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeModal('exit-modal')" class="btn-purple py-2.5 rounded-xl text-sm">Stay</button>
+                <button onclick="exitToHome()" class="btn-gold py-2.5 rounded-xl text-sm">Leave</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REUSABLE 3D DICE -->
+    <div id="dice-storage" class="hidden">
+        <div id="active-dice" class="dice-box" onclick="onDiceClick()">
+            <div id="dice-cube" class="dice-cube">
+                <div class="dice-face face-1"><div></div><div></div><div></div><div></div><div class="pip pip-red"></div><div></div><div></div><div></div><div></div></div>
+                <div class="dice-face face-2"><div class="pip"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="pip"></div></div>
+                <div class="dice-face face-3"><div class="pip"></div><div></div><div></div><div></div><div class="pip"></div><div></div><div></div><div></div><div class="pip"></div></div>
+                <div class="dice-face face-4"><div class="pip"></div><div></div><div class="pip"></div><div></div><div></div><div></div><div class="pip"></div><div></div><div class="pip"></div></div>
+                <div class="dice-face face-5"><div class="pip"></div><div></div><div class="pip"></div><div></div><div class="pip"></div><div></div><div class="pip"></div><div></div><div class="pip"></div></div>
+                <div class="dice-face face-6"><div class="pip"></div><div></div><div class="pip"></div><div class="pip"></div><div></div><div class="pip"></div><div class="pip"></div><div></div><div class="pip"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[100] bg-black/85 border border-amber-400 text-amber-200 font-game text-xs px-4 py-2 rounded-full shadow-xl"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /* =========================================================================
+           1. FIREBASE INITIALIZATION & AUTHENTICATION
+           ========================================================================= */
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ludo-star-royal-app';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let roomUnsubscribe = null;
+        let smsUnsubscribe = null;
+        let signalUnsubscribe = null;
+
+        async function initFirebaseBackend() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    document.getElementById('fb-status-pill').textContent = '● Offline / Local Ready';
+                    document.getElementById('player-uid-display').textContent = 'Local Guest Mode';
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+                    currentUser = user;
+                    document.getElementById('player-uid-display').textContent = user.uid;
+                    document.getElementById('fb-status-pill').textContent = '● Firebase Online Connected';
+
+                    // Load or initialize player wallet in private Firestore path
+                    const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'wallet');
+                    const snap = await getDoc(profileRef);
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        wallet.coins = data.coins ?? 3400;
+                        wallet.gems = data.gems ?? 67;
+                        wallet.power = data.power ?? 0;
+                        refreshWalletUI();
+                    } else {
+                        await setDoc(profileRef, wallet);
+                    }
+                });
+            } catch (err) {
+                document.getElementById('fb-status-pill').textContent = '● Local Mode Active';
+            }
+        }
+
+        async function saveWalletToCloud() {
+            refreshWalletUI();
+            if (!db || !currentUser) return;
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'wallet');
+                await setDoc(profileRef, wallet, { merge: true });
+            } catch (e) {}
+        }
+
+        /* =========================================================================
+           2. WALLET & HOME SCREEN INTERACTIONS (MATCHING 35110.jpg)
+           ========================================================================= */
+        const wallet = { power: 0, coins: 3400, gems: 67 };
+        let freeVideoCount = 6;
+        let onlineSelectedCount = 2;
+
+        function refreshWalletUI() {
+            document.getElementById('ui-power').textContent = wallet.power;
+            document.getElementById('ui-coins').textContent = wallet.coins;
+            document.getElementById('ui-gems').textContent = wallet.gems;
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+        }
+
+        window.claimFreeVideoReward = function() {
+            playTone(620, 'sine', 0.1, 0.2);
+            if (freeVideoCount <= 0) {
+                showToast('🎬 All daily free rewards claimed!');
+                return;
+            }
+            freeVideoCount--;
+            document.getElementById('free-badge-count').textContent = freeVideoCount;
+            if (freeVideoCount === 0) document.getElementById('free-badge-count').classList.add('hidden');
+            wallet.coins += 500;
+            wallet.gems += 5;
+            saveWalletToCloud();
+            showToast('🎉 Claimed +500 🪙 & +5 ❇️!');
+        };
+
+        window.claimMysteryCard = function() {
+            playTone(740, 'triangle', 0.14, 0.22);
+            wallet.power += 1;
+            wallet.coins += 250;
+            saveWalletToCloud();
+            showToast('🃏 Mystery Reward: +1 🔋 Power & +250 🪙!');
+        };
+
+        window.openModal = function(id) {
+            document.getElementById(id).classList.remove('hidden');
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        window.openPlayChooser = function(playerCount) {
+            playTone(540, 'sine', 0.08, 0.18);
+            document.getElementById('chooser-badge').textContent = playerCount === 2 ? '⚔️' : '👑';
+            document.getElementById('chooser-title').textContent = `${playerCount} PLAYER MATCH`;
+
+            document.getElementById('btn-start-online').onclick = () => {
+                closeModal('play-chooser-modal');
+                onlineSelectedCount = playerCount;
+                openOnlineRoomModal();
+            };
+            document.getElementById('btn-start-ai').onclick = () => {
+                closeModal('play-chooser-modal');
+                startMatch({ isOnline: false, mode: 'ai', count: playerCount });
+            };
+            document.getElementById('btn-start-local').onclick = () => {
+                closeModal('play-chooser-modal');
+                startMatch({ isOnline: false, mode: 'local', count: playerCount });
+            };
+
+            openModal('play-chooser-modal');
+        };
+
+        window.openOnlineRoomModal = function(preset) {
+            if (preset === 'team' || preset === 'friends') onlineSelectedCount = 4;
+            setOnlinePlayerCount(onlineSelectedCount);
+            openModal('online-room-modal');
+        };
+
+        window.setOnlinePlayerCount = function(cnt) {
+            onlineSelectedCount = cnt;
+            const b2 = document.getElementById('online-cnt-2');
+            const b4 = document.getElementById('online-cnt-4');
+            if (cnt === 2) {
+                b2.className = 'py-1.5 rounded-lg font-game text-xs bg-amber-400 text-[#2E1000] font-bold';
+                b4.className = 'py-1.5 rounded-lg font-game text-xs text-purple-200';
+            } else {
+                b4.className = 'py-1.5 rounded-lg font-game text-xs bg-amber-400 text-[#2E1000] font-bold';
+                b2.className = 'py-1.5 rounded-lg font-game text-xs text-purple-200';
+            }
+        };
+
+        window.openTabModal = function(tab) {
+            playTone(500, 'sine', 0.08, 0.16);
+            const title = document.getElementById('tab-modal-title');
+            const body = document.getElementById('tab-modal-body');
+
+            if (tab === 'shop') {
+                title.textContent = '🛒 ROYAL STAR SHOP';
+                body.innerHTML = `
+                    <div class="bg-black/40 border border-amber-400/40 rounded-2xl p-3 flex items-center justify-between">
+                        <div><div class="font-game text-amber-300">8X Value Mega Bundle</div><div class="text-xs text-purple-200">150 ❇️ Gems + 5,000 🪙 Coins</div></div>
+                        <button onclick="buyPack(5000, 150, 0)" class="btn-gold px-3 py-1.5 rounded-xl text-xs">Claim Free</button>
+                    </div>
+                    <div class="bg-black/40 border border-amber-400/40 rounded-2xl p-3 flex items-center justify-between">
+                        <div><div class="font-game text-emerald-300">3x Dice Power Booster</div><div class="text-xs text-purple-200">Cost: 20 ❇️ Gems</div></div>
+                        <button onclick="buyBooster()" class="btn-green px-3 py-1.5 rounded-xl text-xs">20 ❇️</button>
+                    </div>
+                `;
+            } else if (tab === 'friends') {
+                title.textContent = '👥 ONLINE FRIENDS';
+                body.innerHTML = `
+                    <div class="bg-black/40 rounded-2xl p-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2"><span class="text-xl">😎</span><div><div class="font-game">Rafi_Star</div><div class="text-[10px] text-emerald-400">● Online in Lobby</div></div></div>
+                        <button onclick="closeModal('tab-modal'); openOnlineRoomModal('friends');" class="btn-gold px-3 py-1 rounded-xl text-xs">Invite</button>
+                    </div>
+                    <div class="bg-black/40 rounded-2xl p-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2"><span class="text-xl">👸</span><div><div class="font-game">Nadia_Queen</div><div class="text-[10px] text-emerald-400">● Voice Ready</div></div></div>
+                        <button onclick="closeModal('tab-modal'); openOnlineRoomModal('friends');" class="btn-gold px-3 py-1 rounded-xl text-xs">Invite</button>
+                    </div>
+                `;
+            } else if (tab === 'clubs') {
+                title.textContent = '🎙️ VOICE CLUBS';
+                body.innerHTML = `
+                    <div class="bg-black/40 border border-amber-400/35 rounded-2xl p-3">
+                        <div class="font-game text-amber-300">🇧🇩 Bangladesh Ludo Masters</div>
+                        <div class="text-xs text-purple-200 mb-2">14/20 Members • Live Voice Room Open</div>
+                        <button onclick="closeModal('tab-modal'); openOnlineRoomModal('team');" class="w-full btn-green py-2 rounded-xl text-xs">Join Club Table</button>
+                    </div>
+                `;
+            } else if (tab === 'chest') {
+                title.textContent = '🧰 STAR CHEST';
+                body.innerHTML = `
+                    <div class="text-center bg-black/40 border border-amber-400/40 rounded-2xl p-4">
+                        <div class="text-4xl mb-2">🎁</div>
+                        <div class="font-game text-base text-amber-300 mb-1">Royal Star Chest Ready!</div>
+                        <p class="text-xs text-purple-200 mb-3">Open to collect Gold Coins & Gems</p>
+                        <button onclick="buyPack(1500, 15, 1); closeModal('tab-modal');" class="w-full btn-gold py-2.5 rounded-xl text-sm">Open Chest</button>
+                    </div>
+                `;
+            }
+            openModal('tab-modal');
+        };
+
+        window.buyPack = function(c, g, p) {
+            wallet.coins += c;
+            wallet.gems += g;
+            wallet.power += p;
+            saveWalletToCloud();
+            playTone(780, 'sine', 0.16, 0.25);
+            showToast(`🎉 Added +${c} 🪙, +${g} ❇️!`);
+        };
+
+        window.buyBooster = function() {
+            if (wallet.gems < 20) {
+                showToast('❌ Not enough Gems!');
+                return;
+            }
+            wallet.gems -= 20;
+            wallet.power += 3;
+            saveWalletToCloud();
+            showToast('🔋 +3 Dice Power Boosters added!');
+        };
+
+        /* =========================================================================
+           3. FIREBASE MULTIPLAYER ROOM CREATION, JOINING & REAL-TIME SYNC
+           ========================================================================= */
+        let activeRoomCode = null;
+        let myAssignedColor = 'red';
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        window.createFirebaseRoom = async function() {
+            const code = generateRoomCode();
+            activeRoomCode = code;
+            myAssignedColor = 'red';
+            closeModal('online-room-modal');
+
+            const colors = onlineSelectedCount === 2 ? ['red', 'yellow'] : ['red', 'green', 'yellow', 'blue'];
+            const initialPlayers = {};
+            colors.forEach((c, idx) => {
+                initialPlayers[c] = {
+                    color: c,
+                    uid: idx === 0 ? (currentUser?.uid || 'host-local') : null,
+                    name: idx === 0 ? 'You (Host)' : `Waiting...`,
+                    isAI: false,
+                    homeCount: 0,
+                    pawns: [-1, -1, -1, -1],
+                    micOn: false
+                };
+            });
+
+            startMatch({
+                isOnline: true,
+                mode: 'online',
+                count: onlineSelectedCount,
+                roomCode: code,
+                myColor: 'red',
+                initialPlayers
+            });
+
+            if (db && currentUser) {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'ludo_rooms', code);
+                await setDoc(roomRef, {
+                    roomCode: code,
+                    activeColors: colors,
+                    players: initialPlayers,
+                    turnIndex: 0,
+                    diceValue: 6,
+                    sixStreak: 0,
+                    phase: 'WAIT_ROLL',
+                    banner: `Room ${code} created! Share code with friends.`,
+                    updatedAt: Date.now()
+                });
+                subscribeToFirebaseRoom(code);
+                subscribeToLiveSms(code);
+                subscribeToWebRTCSignaling(code);
+            }
+            showToast(`🌐 Room ${code} Created! Share code to play & voice chat.`);
+        };
+
+        window.joinFirebaseRoom = async function() {
+            const code = document.getElementById('join-room-input').value.trim().toUpperCase();
+            if (code.length < 4) {
+                showToast('⚠️ Enter a valid 6-character Room Code');
+                return;
+            }
+
+            if (!db || !currentUser) {
+                showToast('⚠️ Cloud connection required to join external rooms.');
+                return;
+            }
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'ludo_rooms', code);
+            const snap = await getDoc(roomRef);
+            if (!snap.exists()) {
+                showToast('❌ Room not found! Check the code.');
+                return;
+            }
+
+            const roomData = snap.data();
+            let assigned = null;
+
+            // Find an open seat or reconnect existing uid
+            for (const c of roomData.activeColors) {
+                if (roomData.players[c].uid === currentUser.uid) {
+                    assigned = c;
+                    break;
+                }
+            }
+            if (!assigned) {
+                for (const c of roomData.activeColors) {
+                    if (!roomData.players[c].uid) {
+                        assigned = c;
+                        roomData.players[c].uid = currentUser.uid;
+                        roomData.players[c].name = `Player (${c.toUpperCase()})`;
+                        break;
+                    }
+                }
+            }
+
+            if (!assigned) {
+                showToast('🚫 Room is already full!');
+                return;
+            }
+
+            activeRoomCode = code;
+            myAssignedColor = assigned;
+            closeModal('online-room-modal');
+
+            await updateDoc(roomRef, {
+                players: roomData.players,
+                banner: `${roomData.players[assigned].name} joined the table!`
+            });
+
+            startMatch({
+                isOnline: true,
+                mode: 'online',
+                count: roomData.activeColors.length,
+                roomCode: code,
+                myColor: assigned,
+                initialPlayers: roomData.players
+            });
+
+            subscribeToFirebaseRoom(code);
+            subscribeToLiveSms(code);
+            subscribeToWebRTCSignaling(code);
+            initiateWebRTCOffer(code);
+        };
+
+        function subscribeToFirebaseRoom(code) {
+            if (roomUnsubscribe) roomUnsubscribe();
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'ludo_rooms', code);
+            roomUnsubscribe = onSnapshot(roomRef, (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+                state.activeColors = data.activeColors;
+                state.players = data.players;
+                state.turnIndex = data.turnIndex;
+                state.diceValue = data.diceValue;
+                state.sixStreak = data.sixStreak || 0;
+                state.phase = data.phase;
+
+                applyDiceVisual(state.diceValue);
+                renderAllPawns();
+                refreshTurnHUD();
+                if (data.banner) setBanner(data.banner);
+            }, (err) => console.error('Room sync error:', err));
+        }
+
+        async function syncRoomStateToFirestore(bannerText = null) {
+            if (!state.isOnline || !db || !currentUser || !activeRoomCode) return;
+            try {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'ludo_rooms', activeRoomCode);
+                const payload = {
+                    players: state.players,
+                    turnIndex: state.turnIndex,
+                    diceValue: state.diceValue,
+                    sixStreak: state.sixStreak,
+                    phase: state.phase,
+                    updatedAt: Date.now()
+                };
+                if (bannerText) payload.banner = bannerText;
+                await updateDoc(roomRef, payload);
+            } catch (e) {}
+        }
+
+        window.copyRoomCode = function() {
+            if (!activeRoomCode) return;
+            const temp = document.createElement('input');
+            temp.value = activeRoomCode;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`📋 Room Code ${activeRoomCode} copied!`);
+        };
+
+        /* =========================================================================
+           4. LIVE SMS TEXT CHAT (FIRESTORE REAL-TIME + BOARD SPEECH BUBBLES)
+           ========================================================================= */
+        window.toggleSmsDrawer = function() {
+            const drawer = document.getElementById('sms-drawer');
+            drawer.classList.toggle('hidden');
+            if (!drawer.classList.contains('hidden')) {
+                document.getElementById('sms-unread-badge').classList.add('hidden');
+            }
+        };
+
+        window.handleSmsSubmit = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('sms-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            sendLiveSms(msg);
+        };
+
+        window.sendLiveSms = async function(text) {
+            const senderColor = state.isOnline ? myAssignedColor : getCurrentPlayer().color;
+            const senderName = state.players[senderColor]?.name || 'You';
+
+            appendSmsToFeed(senderName, senderColor, text, true);
+            popBoardSmsBubble(senderColor, text);
+            playTone(760, 'sine', 0.08, 0.16);
+
+            if (state.isOnline && db && currentUser && activeRoomCode) {
+                try {
+                    const smsCol = collection(db, 'artifacts', appId, 'public', 'data', `ludo_sms_${activeRoomCode}`);
+                    await addDoc(smsCol, {
+                        uid: currentUser.uid,
+                        color: senderColor,
+                        name: senderName,
+                        text,
+                        ts: Date.now()
+                    });
+                } catch (e) {}
+            }
+        };
+
+        function subscribeToLiveSms(code) {
+            if (smsUnsubscribe) smsUnsubscribe();
+            const seenIds = new Set();
+            const smsCol = collection(db, 'artifacts', appId, 'public', 'data', `ludo_sms_${code}`);
+
+            smsUnsubscribe = onSnapshot(smsCol, (snapshot) => {
+                const docs = [];
+                snapshot.forEach(d => docs.push({ id: d.id, ...d.data() }));
+                docs.sort((a, b) => a.ts - b.ts);
+
+                docs.forEach(item => {
+                    if (seenIds.has(item.id)) return;
+                    seenIds.add(item.id);
+                    if (currentUser && item.uid === currentUser.uid) return; // Already rendered locally
+
+                    appendSmsToFeed(item.name, item.color, item.text, false);
+                    popBoardSmsBubble(item.color, item.text);
+                    playTone(680, 'sine', 0.08, 0.16);
+
+                    if (document.getElementById('sms-drawer').classList.contains('hidden')) {
+                        document.getElementById('sms-unread-badge').classList.remove('hidden');
+                    }
+                });
+            }, (err) => console.error('SMS sync error:', err));
+        }
+
+        function appendSmsToFeed(name, color, text, isMe) {
+            const feed = document.getElementById('sms-feed');
+            const row = document.createElement('div');
+            row.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'}`;
+            row.innerHTML = `
+                <span class="text-[10px] text-amber-300/85 font-game px-1">${name}</span>
+                <div class="${isMe ? 'bg-amber-400 text-[#2E1000]' : 'bg-purple-900/90 text-white border border-white/15'} font-game text-xs px-3 py-1.5 rounded-2xl max-w-[82%] shadow">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            feed.appendChild(row);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function popBoardSmsBubble(color, text) {
+            const hud = document.getElementById(`hud-${color}`);
+            if (!hud) return;
+            const bubble = document.createElement('div');
+            bubble.className = 'sms-bubble';
+            bubble.textContent = text;
+            const isTop = (color === 'red' || color === 'green');
+            const isRight = (color === 'green' || color === 'yellow');
+            bubble.style[isTop ? 'bottom' : 'top'] = '-28px';
+            bubble.style[isRight ? 'right' : 'left'] = '10px';
+            hud.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 3200);
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        /* =========================================================================
+           5. LIVE WEBRTC VOICE CHAT + MIC AUDIO VISUALIZER
+           ========================================================================= */
+        let micActive = false;
+        let localStream = null;
+        let peerConnection = null;
+        let micAnalyserId = null;
+
+        const rtcConfig = {
+            iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+        };
+
+        window.toggleVoiceMic = async function() {
+            const btn = document.getElementById('btn-voice-mic');
+            const label = document.getElementById('mic-label');
+            const icon = document.getElementById('mic-icon');
+
+            if (micActive) {
+                micActive = false;
+                if (localStream) {
+                    localStream.getTracks().forEach(t => t.stop());
+                    localStream = null;
+                }
+                if (micAnalyserId) cancelAnimationFrame(micAnalyserId);
+                btn.classList.remove('border-emerald-400', 'bg-emerald-950/80');
+                label.textContent = 'Mic Off';
+                icon.textContent = '🔇';
+                setAvatarSpeaking(myAssignedColor, false);
+                showToast('🔇 Voice Chat Muted');
+                return;
+            }
+
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                micActive = true;
+                btn.classList.add('border-emerald-400', 'bg-emerald-950/80');
+                label.textContent = 'Live Mic';
+                icon.textContent = '🎙️';
+                showToast('🎙️ Live Voice Chat Active!');
+
+                startMicVisualizer(localStream);
+
+                if (peerConnection) {
+                    localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+                }
+            } catch (err) {
+                // Graceful fallback if mic permission is blocked in sandbox iframe
+                micActive = true;
+                label.textContent = 'Mic Sim';
+                icon.textContent = '🎙️';
+                setAvatarSpeaking(myAssignedColor, true);
+                showToast('🎙️ Mic enabled (Simulated audio ring)');
+            }
+        };
+
+        function startMicVisualizer(stream) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const src = ctx.createMediaStreamSource(stream);
+                const analyser = ctx.createAnalyser();
+                analyser.fftSize = 64;
+                src.connect(analyser);
+                const data = new Uint8Array(analyser.frequencyBinCount);
+                const bars = document.querySelectorAll('#mic-meter i');
+
+                function tick() {
+                    if (!micActive) return;
+                    analyser.getByteFrequencyData(data);
+                    const avg = data.reduce((a, b) => a + b, 0) / data.length;
+                    const speaking = avg > 14;
+                    setAvatarSpeaking(myAssignedColor, speaking);
+
+                    bars.forEach((bar, idx) => {
+                        const h = Math.max(4, Math.min(14, (data[idx * 2] || 0) / 14));
+                        bar.style.height = `${h}px`;
+                    });
+                    micAnalyserId = requestAnimationFrame(tick);
+                }
+                tick();
+            } catch (e) {}
+        }
+
+        function setAvatarSpeaking(color, isSpeaking) {
+            const av = document.getElementById(`avatar-${color}`);
+            if (av) av.classList.toggle('voice-speaking', isSpeaking);
+        }
+
+        async function initiateWebRTCOffer(code) {
+            if (!db || !currentUser) return;
+            try {
+                peerConnection = new RTCPeerConnection(rtcConfig);
+                if (localStream) {
+                    localStream.getTracks().forEach(t => peerConnection.addTrack(t, localStream));
+                }
+
+                peerConnection.ontrack = (event) => {
+                    const remoteAudio = new Audio();
+                    remoteAudio.srcObject = event.streams[0];
+                    remoteAudio.play().catch(() => {});
+                };
+
+                const sigCol = collection(db, 'artifacts', appId, 'public', 'data', `ludo_rtc_${code}`);
+                peerConnection.onicecandidate = async (event) => {
+                    if (event.candidate) {
+                        await addDoc(sigCol, {
+                            type: 'candidate',
+                            from: currentUser.uid,
+                            candidate: JSON.stringify(event.candidate)
+                        });
+                    }
+                };
+
+                const offer = await peerConnection.createOffer();
+                await peerConnection.setLocalDescription(offer);
+                await addDoc(sigCol, {
+                    type: 'offer',
+                    from: currentUser.uid,
+                    sdp: offer.sdp
+                });
+            } catch (e) {}
+        }
+
+        function subscribeToWebRTCSignaling(code) {
+            if (signalUnsubscribe) signalUnsubscribe();
+            const processed = new Set();
+            const sigCol = collection(db, 'artifacts', appId, 'public', 'data', `ludo_rtc_${code}`);
+
+            signalUnsubscribe = onSnapshot(sigCol, async (snapshot) => {
+                for (const change of snapshot.docChanges()) {
+                    if (change.type !== 'added' || processed.has(change.doc.id)) continue;
+                    processed.add(change.doc.id);
+                    const data = change.doc.data();
+                    if (!currentUser || data.from === currentUser.uid) continue;
+
+                    try {
+                        if (!peerConnection) {
+                            peerConnection = new RTCPeerConnection(rtcConfig);
+                            if (localStream) {
+                                localStream.getTracks().forEach(t => peerConnection.addTrack(t, localStream));
+                            }
+                            peerConnection.ontrack = (ev) => {
+                                const audio = new Audio();
+                                audio.srcObject = ev.streams[0];
+                                audio.play().catch(() => {});
+                            };
+                            peerConnection.onicecandidate = async (ev) => {
+                                if (ev.candidate) {
+                                    await addDoc(sigCol, {
+                                        type: 'candidate',
+                                        from: currentUser.uid,
+                                        candidate: JSON.stringify(ev.candidate)
+                                    });
+                                }
+                            };
+                        }
+
+                        if (data.type === 'offer') {
+                            await peerConnection.setRemoteDescription(new RTCSessionDescription({ type: 'offer', sdp: data.sdp }));
+                            const answer = await peerConnection.createAnswer();
+                            await peerConnection.setLocalDescription(answer);
+                            await addDoc(sigCol, {
+                                type: 'answer',
+                                from: currentUser.uid,
+                                sdp: answer.sdp
+                            });
+                        } else if (data.type === 'answer' && peerConnection.signalingState !== 'stable') {
+                            await peerConnection.setRemoteDescription(new RTCSessionDescription({ type: 'answer', sdp: data.sdp }));
+                        } else if (data.type === 'candidate' && peerConnection.remoteDescription) {
+                            await peerConnection.addIceCandidate(new RTCIceCandidate(JSON.parse(data.candidate)));
+                        }
+                    } catch (e) {}
+                }
+            }, (err) => console.error('WebRTC signal error:', err));
+        }
+
+        /* =========================================================================
+           6. SOUND EFFECTS & CLASSIC LUDO ENGINE
+           ========================================================================= */
+        let sfxEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq, type = 'sine', dur = 0.1, vol = 0.18, delay = 0) {
+            if (!sfxEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        window.toggleSfx = function() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById('btn-sfx').textContent = sfxEnabled ? '🔊' : '🔇';
+            document.getElementById('settings-sfx-btn').textContent = sfxEnabled ? 'ON' : 'OFF';
+        };
+
+        const MAIN_TRACK = [
+            [6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
+            [1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],
+            [8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],
+            [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]
+        ];
+        const HOME_LANES = {
+            red: [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+            green: [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+            yellow: [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
+            blue: [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
+        };
+        const START_OFFSET = { red: 0, green: 13, yellow: 26, blue: 39 };
+        const SAFE_TILES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+        const STAR_TILES = new Set([8, 21, 34, 47]);
+        const YARD_POS = {
+            red: [[13.3,13.3],[26.7,13.3],[13.3,26.7],[26.7,26.7]],
+            green: [[73.3,13.3],[86.7,13.3],[73.3,26.7],[86.7,26.7]],
+            yellow: [[73.3,73.3],[86.7,73.3],[73.3,86.7],[86.7,86.7]],
+            blue: [[13.3,73.3],[26.7,73.3],[13.3,86.7],[26.7,86.7]]
+        };
+        const HOME_POS = {
+            red: [[43.5,46],[43.5,50],[43.5,54],[46,50]],
+            green: [[46,43.5],[50,43.5],[54,43.5],[50,46]],
+            yellow: [[56.5,46],[56.5,50],[56.5,54],[54,50]],
+            blue: [[46,56.5],[50,56.5],[54,56.5],[50,54]]
+        };
+
+        let lastStartOpts = { isOnline: false, mode: 'ai', count: 2 };
+        let state = {
+            isOnline: false,
+            mode: 'ai',
+            activeColors: ['red', 'yellow'],
+            players: {},
+            turnIndex: 0,
+            diceValue: 6,
+            sixStreak: 0,
+            phase: 'WAIT_ROLL',
+            validPawns: [],
+            rankings: []
+        };
+
+        function buildBoardCells() {
+            const board = document.getElementById('ludo-board');
+            board.querySelectorAll('.cell').forEach(c => c.remove());
+            const stars = new Set([...STAR_TILES].map(i => `${MAIN_TRACK[i][0]},${MAIN_TRACK[i][1]}`));
+
+            for (let r = 0; r < 15; r++) {
+                for (let c = 0; c < 15; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.style.gridRow = r + 1;
+                    cell.style.gridColumn = c + 1;
+
+                    if ((r === 6 && c === 1) || (r === 7 && c >= 1 && c <= 5)) cell.classList.add('bg-red-track');
+                    else if ((r === 1 && c === 8) || (c === 7 && r >= 1 && r <= 5)) cell.classList.add('bg-green-track');
+                    else if ((r === 8 && c === 13) || (r === 7 && c >= 9 && c <= 13)) cell.classList.add('bg-yellow-track');
+                    else if ((r === 13 && c === 6) || (c === 7 && r >= 9 && r <= 13)) cell.classList.add('bg-blue-track');
+
+                    if ((r === 6 && c === 1) || (r === 1 && c === 8) || (r === 8 && c === 13) || (r === 13 && c === 6)) {
+                        cell.innerHTML = `<span class="text-white text-[11px]">★</span>`;
+                    } else if (stars.has(`${r},${c}`)) {
+                        cell.innerHTML = `<span class="text-amber-600/70 text-xs">☆</span>`;
+                    }
+                    board.appendChild(cell);
+                }
+            }
+        }
+
+        function startMatch(opts) {
+            lastStartOpts = opts;
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('victory-modal').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('game-screen').classList.add('flex');
+
+            const roomBar = document.getElementById('room-code-bar');
+            if (opts.isOnline && opts.roomCode) {
+                roomBar.classList.remove('hidden');
+                roomBar.classList.add('flex');
+                document.getElementById('active-room-code').textContent = opts.roomCode;
+            } else {
+                roomBar.classList.add('hidden');
+                roomBar.classList.remove('flex');
+            }
+
+            buildBoardCells();
+            const board = document.getElementById('ludo-board');
+            board.querySelectorAll('.pawn').forEach(p => p.remove());
+
+            const activeColors = opts.count === 2 ? ['red', 'yellow'] : ['red', 'green', 'yellow', 'blue'];
+            state = {
+                isOnline: opts.isOnline,
+                mode: opts.mode,
+                activeColors,
+                players: opts.initialPlayers || {},
+                turnIndex: 0,
+                diceValue: 6,
+                sixStreak: 0,
+                phase: 'WAIT_ROLL',
+                validPawns: [],
+                rankings: []
+            };
+
+            if (!opts.initialPlayers) {
+                activeColors.forEach((c, idx) => {
+                    const isAI = opts.mode === 'ai' && idx > 0;
+                    state.players[c] = {
+                        color: c,
+                        name: opts.mode === 'ai' ? (idx === 0 ? 'You' : `Bot ${c.toUpperCase()}`) : `Player ${idx + 1}`,
+                        isAI,
+                        homeCount: 0,
+                        pawns: [-1, -1, -1, -1]
+                    };
+                });
+            }
+
+            ['red', 'green', 'yellow', 'blue'].forEach(c => {
+                const hud = document.getElementById(`hud-${c}`);
+                if (!activeColors.includes(c)) {
+                    hud.style.opacity = '0.32';
+                    document.getElementById(`name-${c}`).textContent = c.toUpperCase();
+                    document.getElementById(`sub-${c}`).textContent = 'Inactive';
+                    return;
+                }
+                hud.style.opacity = '1';
+                for (let i = 0; i < 4; i++) {
+                    const pawn = document.createElement('div');
+                    pawn.id = `pawn-${c}-${i}`;
+                    pawn.className = `pawn pawn-${c}`;
+                    pawn.onclick = () => onPawnClick(c, i);
+                    board.appendChild(pawn);
+                }
+            });
+
+            renderAllPawns();
+            refreshTurnHUD();
+        }
+
+        window.rematchGame = function() {
+            startMatch(lastStartOpts);
+        };
+
+        window.exitToHome = function() {
+            closeModal('exit-modal');
+            closeModal('victory-modal');
+            if (roomUnsubscribe) roomUnsubscribe();
+            if (smsUnsubscribe) smsUnsubscribe();
+            if (signalUnsubscribe) signalUnsubscribe();
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('flex');
+            document.getElementById('home-screen').classList.remove('hidden');
+        };
+
+        function getCurrentPlayer() {
+            return state.players[state.activeColors[state.turnIndex]];
+        }
+
+        function canIControlCurrentTurn() {
+            const curr = getCurrentPlayer();
+            if (!curr) return false;
+            if (state.isOnline) return curr.color === myAssignedColor;
+            return !curr.isAI;
+        }
+
+        function refreshTurnHUD() {
+            const curr = getCurrentPlayer();
+            if (!curr) return;
+
+            ['red', 'green', 'yellow', 'blue'].forEach(c => {
+                const hud = document.getElementById(`hud-${c}`);
+                hud.classList.remove('active-turn');
+                if (state.activeColors.includes(c)) {
+                    const p = state.players[c];
+                    document.getElementById(`name-${c}`).textContent = p.name;
+                    document.getElementById(`sub-${c}`).textContent = p.homeCount === 4 ? '🏆 Winner!' : `${p.homeCount}/4 Home`;
+                    if (c === curr.color) hud.classList.add('active-turn');
+                }
+            });
+
+            const diceEl = document.getElementById('active-dice');
+            document.getElementById(`dice-slot-${curr.color}`).appendChild(diceEl);
+            diceEl.classList.toggle('dice-prompt', state.phase === 'WAIT_ROLL' && canIControlCurrentTurn());
+
+            setBanner(canIControlCurrentTurn() ? `🎲 Your Turn (${curr.name}) — Tap Dice!` : `⏳ ${curr.name}'s Turn...`);
+
+            if (!state.isOnline && curr.isAI && state.phase === 'WAIT_ROLL') {
+                setTimeout(() => {
+                    if (state.phase === 'WAIT_ROLL' && getCurrentPlayer().color === curr.color) rollDice();
+                }, 600);
+            }
+        }
+
+        function setBanner(txt) {
+            document.getElementById('turn-banner').textContent = txt;
+        }
+
+        window.onDiceClick = function() {
+            if (state.phase !== 'WAIT_ROLL' || !canIControlCurrentTurn()) return;
+            rollDice();
+        };
+
+        function rollDice() {
+            state.phase = 'ROLLING';
+            const diceEl = document.getElementById('active-dice');
+            const cube = document.getElementById('dice-cube');
+            diceEl.classList.remove('dice-prompt');
+            cube.classList.add('dice-rolling');
+
+            for (let i = 0; i < 5; i++) playTone(220 + Math.random() * 240, 'triangle', 0.05, 0.14, i * 0.06);
+
+            const curr = getCurrentPlayer();
+            const allLocked = curr.pawns.every(s => s === -1);
+            let rolled = Math.floor(Math.random() * 6) + 1;
+            if (allLocked && Math.random() < 0.16) rolled = 6;
+
+            setTimeout(async () => {
+                cube.classList.remove('dice-rolling');
+                applyDiceVisual(rolled);
+                state.diceValue = rolled;
+
+                if (rolled === 6) {
+                    playTone(660, 'sine', 0.14, 0.24);
+                    state.sixStreak++;
+                    if (state.sixStreak === 3) {
+                        state.sixStreak = 0;
+                        setBanner(`😱 Three 6s! ${curr.name}'s turn skipped.`);
+                        await syncRoomStateToFirestore(`😱 Three 6s! ${curr.name}'s turn skipped.`);
+                        setTimeout(() => advanceTurn(), 900);
+                        return;
+                    }
+                } else {
+                    state.sixStreak = 0;
+                }
+
+                evaluateMoves();
+            }, 420);
+        }
+
+        function applyDiceVisual(val) {
+            const map = {
+                1: 'rotateX(0deg) rotateY(0deg)',
+                6: 'rotateX(0deg) rotateY(180deg)',
+                2: 'rotateX(0deg) rotateY(-90deg)',
+                5: 'rotateX(0deg) rotateY(90deg)',
+                3: 'rotateX(-90deg) rotateY(0deg)',
+                4: 'rotateX(90deg) rotateY(0deg)'
+            };
+            document.getElementById('dice-cube').style.transform = map[val];
+        }
+
+        async function evaluateMoves() {
+            const curr = getCurrentPlayer();
+            const dice = state.diceValue;
+            const valid = [];
+
+            curr.pawns.forEach((step, idx) => {
+                if (step === -1 && dice === 6) valid.push(idx);
+                else if (step >= 0 && step < 56 && step + dice <= 56) valid.push(idx);
+            });
+
+            state.validPawns = valid;
+
+            if (valid.length === 0) {
+                setBanner(`No valid moves for ${curr.name} (${dice}).`);
+                await syncRoomStateToFirestore(`No valid moves for ${curr.name} (${dice}).`);
+                setTimeout(() => advanceTurn(), 800);
+                return;
+            }
+
+            highlightPawns(curr.color, valid);
+
+            if (!state.isOnline && curr.isAI) {
+                setTimeout(() => {
+                    const best = pickAIMove(curr, valid, dice);
+                    movePawn(curr.color, best);
+                }, 480);
+                return;
+            }
+
+            const distinct = new Set(valid.map(i => curr.pawns[i]));
+            if (distinct.size === 1) {
+                setTimeout(() => movePawn(curr.color, valid[0]), 360);
+            } else {
+                state.phase = 'SELECT_TOKEN';
+                setBanner(`✨ Rolled ${dice}! Tap a glowing pawn.`);
+            }
+        }
+
+        function highlightPawns(color, indices) {
+            document.querySelectorAll('.pawn-movable').forEach(el => el.classList.remove('pawn-movable'));
+            indices.forEach(i => document.getElementById(`pawn-${color}-${i}`)?.classList.add('pawn-movable'));
+        }
+
+        function onPawnClick(color, idx) {
+            if (state.phase !== 'SELECT_TOKEN' || !canIControlCurrentTurn()) return;
+            if (getCurrentPlayer().color !== color || !state.validPawns.includes(idx)) return;
+            movePawn(color, idx);
+        }
+
+        function pickAIMove(player, valid, dice) {
+            let best = valid[0], bestScore = -999;
+            valid.forEach(idx => {
+                let sc = 0;
+                const st = player.pawns[idx];
+                if (st === -1) sc += 90;
+                else if (st + dice === 56) sc += 130;
+                else {
+                    const target = st + dice;
+                    if (target <= 50) {
+                        const g = (START_OFFSET[player.color] + target) % 52;
+                        if (!SAFE_TILES.has(g) && hasOpponentAt(player.color, g)) sc += 160;
+                        if (SAFE_TILES.has(g)) sc += 45;
+                    }
+                    sc += target * 0.6;
+                }
+                if (sc > bestScore) { bestScore = sc; best = idx; }
+            });
+            return best;
+        }
+
+        function hasOpponentAt(myColor, globalIdx) {
+            for (const c of state.activeColors) {
+                if (c === myColor) continue;
+                for (const st of state.players[c].pawns) {
+                    if (st >= 0 && st <= 50 && (START_OFFSET[c] + st) % 52 === globalIdx) return true;
+                }
+            }
+            return false;
+        }
+
+        async function movePawn(color, idx) {
+            state.phase = 'MOVING';
+            document.querySelectorAll('.pawn-movable').forEach(el => el.classList.remove('pawn-movable'));
+            const player = state.players[color];
+            const start = player.pawns[idx];
+            const dice = state.diceValue;
+
+            if (start === -1) {
+                player.pawns[idx] = 0;
+                playTone(520, 'triangle', 0.12, 0.22);
+                renderAllPawns();
+                await sleep(280);
+                finishPawnStep(color, idx, false);
+                return;
+            }
+
+            for (let s = 1; s <= dice; s++) {
+                player.pawns[idx] = start + s;
+                playTone(460, 'sine', 0.05, 0.14);
+                renderAllPawns();
+                await sleep(150);
+            }
+
+            const end = player.pawns[idx];
+            let captured = false;
+
+            if (end >= 0 && end <= 50) {
+                const gIdx = (START_OFFSET[color] + end) % 52;
+                if (!SAFE_TILES.has(gIdx)) {
+                    for (const oppC of state.activeColors) {
+                        if (oppC === color) continue;
+                        state.players[oppC].pawns.forEach((ost, oidx) => {
+                            if (ost >= 0 && ost <= 50 && (START_OFFSET[oppC] + ost) % 52 === gIdx) {
+                                state.players[oppC].pawns[oidx] = -1;
+                                captured = true;
+                            }
+                        });
+                    }
+                }
+            }
+
+            if (captured) {
+                playTone(220, 'sawtooth', 0.22, 0.25);
+                renderAllPawns();
+                setBanner(`⚔️ ${player.name} captured an opponent! Bonus roll!`);
+            }
+
+            if (end === 56) {
+                player.homeCount++;
+                playTone(880, 'triangle', 0.2, 0.25);
+                renderAllPawns();
+            }
+
+            finishPawnStep(color, idx, captured);
+        }
+
+        async function finishPawnStep(color, idx, captured) {
+            const player = state.players[color];
+            const reachedHome = player.pawns[idx] === 56;
+
+            if (player.homeCount === 4 && !state.rankings.includes(color)) {
+                state.rankings.push(color);
+                if (state.rankings.length >= state.activeColors.length - 1) {
+                    const last = state.activeColors.find(c => !state.rankings.includes(c));
+                    if (last) state.rankings.push(last);
+                    endMatch();
+                    return;
+                }
+            }
+
+            const bonus = (state.diceValue === 6 || captured || reachedHome) && player.homeCount < 4;
+            if (bonus) {
+                state.phase = 'WAIT_ROLL';
+                refreshTurnHUD();
+                await syncRoomStateToFirestore(`🔥 Extra roll for ${player.name}!`);
+            } else {
+                state.sixStreak = 0;
+                advanceTurn();
+            }
+        }
+
+        async function advanceTurn() {
+            const n = state.activeColors.length;
+            for (let i = 1; i <= n; i++) {
+                const next = (state.turnIndex + i) % n;
+                if (state.players[state.activeColors[next]].homeCount < 4) {
+                    state.turnIndex = next;
+                    state.phase = 'WAIT_ROLL';
+                    refreshTurnHUD();
+                    await syncRoomStateToFirestore();
+                    return;
+                }
+            }
+            endMatch();
+        }
+
+        function getPawnCoords(color, step, idx) {
+            if (step === -1) return { left: YARD_POS[color][idx][0], top: YARD_POS[color][idx][1], key: `y-${color}-${idx}` };
+            if (step === 56) return { left: HOME_POS[color][idx][0], top: HOME_POS[color][idx][1], key: `h-${color}-${idx}` };
+            const [r, c] = step <= 50 ? MAIN_TRACK[(START_OFFSET[color] + step) % 52] : HOME_LANES[color][step - 51];
+            const u = 100 / 15;
+            return { left: (c + 0.5) * u, top: (r + 0.5) * u, key: `c-${r}-${c}` };
+        }
+
+        function renderAllPawns() {
+            const groups = {};
+            const items = [];
+            state.activeColors.forEach(c => {
+                state.players[c].pawns.forEach((st, idx) => {
+                    const pos = getPawnCoords(c, st, idx);
+                    items.push({ c, idx, ...pos });
+                    if (st >= 0 && st < 56) {
+                        if (!groups[pos.key]) groups[pos.key] = [];
+                        groups[pos.key].push(`${c}-${idx}`);
+                    }
+                });
+            });
+
+            items.forEach(it => {
+                const el = document.getElementById(`pawn-${it.c}-${it.idx}`);
+                if (!el) return;
+                const grp = groups[it.key];
+                let dx = 0, dy = 0, sc = 1;
+                if (grp && grp.length > 1) {
+                    const ang = (grp.indexOf(`${it.c}-${it.idx}`) / grp.length) * Math.PI * 2;
+                    dx = Math.cos(ang) * 1.4;
+                    dy = Math.sin(ang) * 1.4;
+                    sc = 0.82;
+                }
+                el.style.left = `${it.left + dx}%`;
+                el.style.top = `${it.top + dy}%`;
+                if (!el.classList.contains('pawn-movable')) {
+                    el.style.transform = `translate(-50%, -62%) rotate(-45deg) scale(${sc})`;
+                }
+            });
+        }
+
+        function endMatch() {
+            state.phase = 'GAME_OVER';
+            const winColor = state.rankings[0];
+            if ((state.isOnline && winColor === myAssignedColor) || (!state.isOnline && winColor === 'red')) {
+                wallet.coins += 1000;
+                wallet.gems += 10;
+                saveWalletToCloud();
+            }
+
+            const podium = document.getElementById('podium-list');
+            podium.innerHTML = '';
+            const medals = ['🥇 1st Place', '🥈 2nd Place', '🥉 3rd Place', '4th Place'];
+            state.rankings.forEach((c, i) => {
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between p-3 rounded-2xl border ${i === 0 ? 'bg-amber-400/20 border-amber-300' : 'bg-black/35 border-white/15'}`;
+                row.innerHTML = `<span class="font-game text-sm">${medals[i]} — ${state.players[c].name}</span><span class="font-game text-xs text-amber-300">${i === 0 ? '+1,000 🪙 +10 ❇️' : ''}</span>`;
+                podium.appendChild(row);
+            });
+            openModal('victory-modal');
+        }
+
+        function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+        // Boot Firebase & UI
+        initFirebaseBackend();
+    </script>
+</body>
+</html>
